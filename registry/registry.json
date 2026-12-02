@@ -12,7 +12,7 @@
       "slug": "banche_unified",
       "name": "Banche Unified",
       "description": "Compose: vista unificata KPI bancari + bilanci + tassi da ecb-cbd2 + ecb-bsi + ecb-mir.",
-      "source_id": "banche_intelligence_composite",
+      "source_id": "dataciviclab_composite",
       "tags": [
         "banche",
         "compose",

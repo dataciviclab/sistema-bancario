@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "sistema-bancario",
   "source_repo": "dataciviclab/sistema-bancario",
-  "updated_at": "2026-11-25",
+  "updated_at": "2026-12-02",
   "gcs": {
     "clean": "year",
     "prefix": "sistema-bancario/"
@@ -43,7 +43,8 @@
         {
           "name": "trimestre",
           "type": "VARCHAR",
-          "role": "dimension"
+          "role": "dimension",
+          "semantic_type": "quarter"
         },
         {
           "name": "roe_pct",
@@ -125,7 +126,7 @@
         "banche_unified__mart_panorama"
       ],
       "last_run": {
-        "at": "2026-11-25T08:27:10.626309+00:00",
+        "at": "2026-12-02T00:36:20.218602+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -265,7 +266,7 @@
         "eba_panel__mart_banche_anagrafica"
       ],
       "last_run": {
-        "at": "2026-11-25T08:26:11.478070+00:00",
+        "at": "2026-12-02T00:35:26.349752+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -307,7 +308,8 @@
         {
           "name": "trimestre",
           "type": "VARCHAR",
-          "role": "dimension"
+          "role": "dimension",
+          "semantic_type": "quarter"
         },
         {
           "name": "periodo",
@@ -356,7 +358,7 @@
         "ecb_bls__mart_bls_snapshot"
       ],
       "last_run": {
-        "at": "2026-11-25T08:26:25.428226+00:00",
+        "at": "2026-12-02T00:35:37.393810+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -380,7 +382,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 31313
+        "2026": 31953
       },
       "columns": [
         {
@@ -398,7 +400,8 @@
         {
           "name": "trimestre",
           "type": "VARCHAR",
-          "role": "dimension"
+          "role": "dimension",
+          "semantic_type": "quarter"
         },
         {
           "name": "periodo",
@@ -449,7 +452,7 @@
         "ecb_bsi__mart_bsi_crediti"
       ],
       "last_run": {
-        "at": "2026-11-25T08:26:38.074738+00:00",
+        "at": "2026-12-02T00:35:44.585529+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -491,7 +494,8 @@
         {
           "name": "trimestre",
           "type": "VARCHAR",
-          "role": "dimension"
+          "role": "dimension",
+          "semantic_type": "quarter"
         },
         {
           "name": "periodo",
@@ -541,7 +545,7 @@
         "ecb_cbd2__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-11-25T08:26:49.626364+00:00",
+        "at": "2026-12-02T00:35:56.863473+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -584,7 +588,8 @@
         {
           "name": "trimestre",
           "type": "VARCHAR",
-          "role": "dimension"
+          "role": "dimension",
+          "semantic_type": "quarter"
         },
         {
           "name": "periodo",
@@ -634,7 +639,7 @@
         "ecb_mir__mart_mir_volumi"
       ],
       "last_run": {
-        "at": "2026-11-25T08:27:02.431105+00:00",
+        "at": "2026-12-02T00:36:09.185625+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -707,7 +712,7 @@
         "wb_financial__mart_wd_snapshot"
       ],
       "last_run": {
-        "at": "2026-11-25T08:27:06.317497+00:00",
+        "at": "2026-12-02T00:36:13.713197+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }

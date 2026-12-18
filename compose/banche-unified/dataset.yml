@@ -10,16 +10,13 @@ dataset:
   years: [2026]
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: "cbd2_kpi"
-      type: local_file
-      args:
-        path: "../../out/data/mart/ecb_cbd2/{year}/mart_bank_kpi.parquet"
-        filename: "cbd2_kpi.parquet"
-      primary: true
+  enabled: false
 
 support:
+  - type: dataset
+    name: cbd2
+    config: ../../datasets/ecb-cbd2/dataset.yml
+    years: [2026]
   - type: dataset
     name: bsi_balance
     config: ../../datasets/ecb-bsi/dataset.yml
@@ -34,8 +31,29 @@ clean:
   read:
     source: config_only
     mode: latest
+  required_columns:
+    - paese
+    - anno
+    - trimestre
+    - roe_pct
+    - roa_pct
+    - costo_reddito_pct
+    - margine_interesse_pct
+    - cet1_pct
+    - tier1_pct
+    - npl_ratio_pct
+    - copertura_npl_pct
+    - lcr_pct
+    - attivo_totale_mld
+    - prestiti_mld
+    - deposits_mld
+    - tasso_mutuo_pct
+    - tasso_imprese_pct
+    - tasso_depositi_scadenza_pct
   validate:
     min_rows: 100
+    not_null: [paese, anno, trimestre]
+    primary_key: [paese, anno, trimestre]
 
 mart:
   tables:
@@ -46,6 +64,8 @@ mart:
   validate:
     table_rules:
       mart_panorama:
+        primary_key: [paese, anno, trimestre]
+        required_columns: [paese, anno, trimestre, roe_pct, roa_pct, costo_reddito_pct, cet1_pct, npl_ratio_pct, lcr_pct, attivo_totale_mld, prestiti_mld, deposits_mld, tasso_mutuo_pct, tasso_imprese_pct, tasso_depositi_scadenza_pct]
         not_null: [paese, anno, trimestre]
         min_rows: 50
 

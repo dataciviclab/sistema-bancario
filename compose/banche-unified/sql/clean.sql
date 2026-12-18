@@ -13,7 +13,7 @@ WITH cbd2 AS (
         cet1_pct, tier1_pct,
         npl_ratio_pct, copertura_npl_pct,
         lcr_pct, prestiti_deposits_pct, prestiti_attivo_pct
-    FROM raw_input
+    FROM read_parquet('{support.cbd2.mart.mart_bank_kpi}')
 ),
 
 bsi AS (

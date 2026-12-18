@@ -116,6 +116,14 @@ SELECT
     codice_paese_controparte,
     controparte_aggregata,
     valore,
-    voci_origine
+    voci_origine,
+    -- Più righe di origine possono essere identiche su tutte le colonne
+    -- (stessa banca/LEI/periodo/serie/valore): occorrenza le distingue e
+    -- completa la chiave del clean senza scartare righe (voci_origine le conta).
+    ROW_NUMBER() OVER (
+        PARTITION BY banca, lei, periodo, metrica, metodo,
+                     classe_esposizione, paese_controparte, valore
+        ORDER BY banca
+    ) AS occorrenza
 FROM arricchito
-ORDER BY metrica, banca, periodo
+ORDER BY metrica, banca, periodo, occorrenza

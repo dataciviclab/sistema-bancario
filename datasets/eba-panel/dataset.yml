@@ -33,12 +33,30 @@ clean:
     mode: latest
   required_columns:
     - banca
+    - nome_banca
+    - nome_legale
     - paese
+    - nome_paese
+    - tipo_ssm
+    - finrep
+    - lei
     - periodo
+    - cadenza
     - metrica
+    - metodo
+    - classe_esposizione
+    - descrizione
+    - unita
+    - paese_controparte
+    - codice_paese_controparte
+    - controparte_aggregata
     - valore
+    - voci_origine
+    - occorrenza
   validate:
     min_rows: 300000
+    not_null: [banca, lei, periodo, metrica, valore, occorrenza]
+    primary_key: [banca, lei, periodo, metrica, metodo, classe_esposizione, paese_controparte, valore, occorrenza]
 
 mart:
   tables:
@@ -63,20 +81,32 @@ mart:
       # pubblicato; il totale attivo manca per alcune banche. Le soglie sono
       # verificate in tests/test_mart_contract.py, non imposte riga per riga.
       mart_banche_kpi:
+        primary_key: [banca, nome_banca, periodo]
+        required_columns: [banca, nome_banca, paese, nome_paese, tipo_ssm, periodo, cadenza, cet1_pct, capitale_totale_pct, leverage_pct, roe_pct, return_tier1_pct, attivo_totale_mld, utile_netto_ytd_mld, margine_operativo_ytd_mld, cost_of_risk_pct, return_on_rwa_pct]
         not_null: [banca, periodo]
         min_rows: 1000
       mart_banche_snapshot:
+        primary_key: [banca]
+        required_columns: [banca, nome_banca, paese, nome_paese, tipo_ssm, periodo_attivo, periodo_cet1, periodo_roe, attivo_totale_mld, cet1_pct, capitale_totale_pct, leverage_pct, roe_pct, return_tier1_pct, periodo_utile, utile_netto_ytd_mld]
         not_null: [banca, paese]
         min_rows: 50
       mart_esposizioni:
+        primary_key: [banca, periodo, paese_controparte]
+        required_columns: [banca, nome_banca, nome_legale, paese, periodo, paese_controparte, codice_paese_controparte, controparte_aggregata, esposizione_sovrana_mld, esposizione_imprese_mld, esposizione_retail_mld, esposizione_istituzioni_mld, esposizione_equity_mld, esposizione_altro_mld, esposizione_altre_classi_mld, esposizione_totale_mld, rwa_sovrana_mld, rwa_imprese_mld, rwa_retail_mld, rwa_istituzioni_mld, rwa_equity_mld, rwa_altro_mld, rwa_altre_classi_mld, rwa_totale_mld, quota_sovrana_pct, densita_rwa_pct]
         not_null: [banca, paese_controparte, periodo, esposizione_totale_mld]
         min_rows: 5000
       mart_esposizioni_metodo:
+        primary_key: [banca, periodo, paese_controparte, metodo]
+        required_columns: [banca, nome_banca, paese, periodo, paese_controparte, codice_paese_controparte, metodo, esposizione_mld, esposizione_sovrana_mld, rwa_mld, densita_rwa_pct]
         not_null: [banca, paese_controparte, periodo, metodo, esposizione_mld]
         min_rows: 5000
       mart_banche_bilancio:
+        primary_key: [banca, nome_banca, periodo]
+        required_columns: [banca, nome_banca, paese, periodo, rwa_totale_mld, rwa_credito_mld, rwa_mercato_mld, rwa_operativo_mld, rwa_cva_mld, rwa_cartolarizzazioni_mld, quota_rwa_credito_pct, quota_rwa_mercato_pct, quota_rwa_operativo_pct, attivo_fair_value_mld, attivo_costo_ammortizzato_mld, attivo_finanziario_mld, quota_fair_value_pct, prestiti_lordi_mld, prestiti_stage2_pct, prestiti_stage3_pct, copertura_stage3_pct]
         not_null: [banca, periodo]
         min_rows: 1000
       mart_banche_anagrafica:
+        primary_key: [banca]
+        required_columns: [banca, nome_banca, nome_legale, paese, nome_paese, tipo_ssm, finrep, lei, periodo_min, periodo_max, n_periodi]
         not_null: [banca, paese]
         min_rows: 50

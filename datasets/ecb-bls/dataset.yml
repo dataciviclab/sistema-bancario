@@ -39,14 +39,20 @@ clean:
     header: true
   required_columns:
     - paese
-    - metrica
-    - periodo
-    - valore
     - anno
     - trimestre
+    - periodo
+    - metrica
+    - descrizione
+    - unita
+    - valore
     - serie_id
+    - chiave
+    - frequenza
   validate:
     min_rows: 10000
+    not_null: [paese, metrica, periodo]
+    primary_key: [paese, metrica, periodo]
 
 mart:
   tables:
@@ -58,8 +64,12 @@ mart:
   validate:
     table_rules:
       mart_bls_credit:
+        primary_key: [paese, anno, trimestre]
+        required_columns: [paese, anno, trimestre, cs_imprese, cs_pmi, cs_grandi, cs_mutui, cs_consumo, domanda_credito_imprese, domanda_credito_famiglie, margins_prestiti, margini_rischiosi, spese_non_interesse, rifiutate_imprese_pct, det_attivita_economica, det_settore_specifico, det_tolleranza_rischio, det_posizione_capitale, det_liquidita, det_concorrenza, divario_pmi_grandi]
         not_null: [paese, anno, trimestre, cs_imprese]
         min_rows: 500
       mart_bls_snapshot:
+        primary_key: [paese]
+        required_columns: [paese, anno, trimestre, cs_imprese, cs_pmi, cs_grandi, cs_mutui, domanda_credito_imprese, domanda_credito_famiglie, margins_prestiti, spese_non_interesse]
         not_null: [paese, cs_imprese]
         min_rows: 15

@@ -38,8 +38,11 @@ clean:
     - codice_indicatore
     - anno
     - valore
+    - e_aggregato
   validate:
     min_rows: 1000
+    not_null: [codice_paese, codice_indicatore, anno]
+    primary_key: [codice_paese, codice_indicatore, anno]
 
 mart:
   tables:
@@ -51,8 +54,12 @@ mart:
   validate:
     table_rules:
       mart_wd_indicators:
+        primary_key: [paese, anno]
+        required_columns: [paese, codice_paese, anno, npl_ratio_pct, credito_pil_pct, filiali_per_100k, atm_per_100k, capitale_attivi_pct, tasso_reale_pct, spread_prestiti_pct]
         not_null: [paese, anno]
         min_rows: 100
       mart_wd_snapshot:
+        primary_key: [paese]
+        required_columns: [paese, codice_paese, anno, npl_ratio_pct, credito_pil_pct, filiali_per_100k, atm_per_100k, capitale_attivi_pct, tasso_reale_pct, spread_prestiti_pct]
         not_null: [paese]
         min_rows: 10

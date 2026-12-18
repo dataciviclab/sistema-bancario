@@ -50,14 +50,20 @@ clean:
     header: true
   required_columns:
     - paese
-    - metrica
-    - periodo
-    - valore
     - anno
     - trimestre
+    - periodo
+    - metrica
+    - descrizione
+    - unita
+    - valore
     - serie_id
+    - chiave
+    - frequenza
   validate:
     min_rows: 5000
+    not_null: [paese, metrica, periodo]
+    primary_key: [paese, metrica, periodo]
 
 mart:
   tables:
@@ -71,13 +77,19 @@ mart:
   validate:
     table_rules:
       mart_bank_kpi:
+        primary_key: [paese, anno, trimestre]
+        required_columns: [paese, anno, trimestre, roe_pct, roa_pct, costo_reddito_pct, margine_interesse_pct, cet1_pct, tier1_pct, solvency_ratio_pct, npl_ratio_pct, npl_ratio_famiglie_pct, npl_ratio_imprese_pct, copertura_npl_pct, lcr_pct, prestiti_deposits_pct, prestiti_attivo_pct, prestiti_attivo_nonfin_pct]
         # Copertura reale verificata in tests/test_mart_contract.py (>=95%):
         # i buchi residui sono nazionali (BG 2015, CZ 2015, SK 2016-17, GB, LT).
         not_null: [paese, anno, trimestre]
         min_rows: 200
       mart_bank_snapshot:
+        primary_key: [paese]
+        required_columns: [paese, anno, trimestre, roe_pct, roa_pct, costo_reddito_pct, cet1_pct, npl_ratio_pct, copertura_npl_pct, lcr_pct, prestiti_deposits_pct]
         not_null: [paese, roe_pct]
         min_rows: 20
       mart_benchmark:
+        primary_key: [area, anno, trimestre]
+        required_columns: [area, area_nome, anno, trimestre, roe_pct, roa_pct, costo_reddito_pct, cet1_pct, npl_ratio_pct, copertura_npl_pct, lcr_pct, prestiti_deposits_pct]
         not_null: [area, anno, trimestre, roe_pct]
         min_rows: 40

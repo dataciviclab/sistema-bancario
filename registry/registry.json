@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "sistema-bancario",
   "source_repo": "dataciviclab/sistema-bancario",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-18",
   "gcs": {
     "clean": "year",
     "prefix": "sistema-bancario/"
@@ -255,6 +255,11 @@
           "name": "voci_origine",
           "type": "BIGINT",
           "role": "metric"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "dimension"
         }
       ],
       "mart_refs": [
@@ -724,147 +729,238 @@
       "dataset": "banche_unified",
       "table": "mart_panorama",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "paese",
+        "anno",
+        "trimestre"
+      ]
     },
     {
       "slug": "eba_panel__mart_banche_anagrafica",
       "dataset": "eba_panel",
       "table": "mart_banche_anagrafica",
       "layout": "year",
-      "year": 2025
+      "year": 2025,
+      "primary_key": [
+        "banca"
+      ]
     },
     {
       "slug": "eba_panel__mart_banche_bilancio",
       "dataset": "eba_panel",
       "table": "mart_banche_bilancio",
       "layout": "year",
-      "year": 2025
+      "year": 2025,
+      "primary_key": [
+        "banca",
+        "nome_banca",
+        "periodo"
+      ]
     },
     {
       "slug": "eba_panel__mart_banche_kpi",
       "dataset": "eba_panel",
       "table": "mart_banche_kpi",
       "layout": "year",
-      "year": 2025
+      "year": 2025,
+      "primary_key": [
+        "banca",
+        "nome_banca",
+        "periodo"
+      ]
     },
     {
       "slug": "eba_panel__mart_banche_snapshot",
       "dataset": "eba_panel",
       "table": "mart_banche_snapshot",
       "layout": "year",
-      "year": 2025
+      "year": 2025,
+      "primary_key": [
+        "banca"
+      ]
     },
     {
       "slug": "eba_panel__mart_esposizioni",
       "dataset": "eba_panel",
       "table": "mart_esposizioni",
       "layout": "year",
-      "year": 2025
+      "year": 2025,
+      "primary_key": [
+        "banca",
+        "periodo",
+        "paese_controparte"
+      ]
     },
     {
       "slug": "eba_panel__mart_esposizioni_metodo",
       "dataset": "eba_panel",
       "table": "mart_esposizioni_metodo",
       "layout": "year",
-      "year": 2025
+      "year": 2025,
+      "primary_key": [
+        "banca",
+        "periodo",
+        "paese_controparte",
+        "metodo"
+      ]
     },
     {
       "slug": "ecb_bls__mart_bls_credit",
       "dataset": "ecb_bls",
       "table": "mart_bls_credit",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "paese",
+        "anno",
+        "trimestre"
+      ]
     },
     {
       "slug": "ecb_bls__mart_bls_snapshot",
       "dataset": "ecb_bls",
       "table": "mart_bls_snapshot",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "paese"
+      ]
     },
     {
       "slug": "ecb_bsi__mart_bsi_balance",
       "dataset": "ecb_bsi",
       "table": "mart_bsi_balance",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "paese",
+        "anno",
+        "trimestre"
+      ]
     },
     {
       "slug": "ecb_bsi__mart_bsi_crediti",
       "dataset": "ecb_bsi",
       "table": "mart_bsi_crediti",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "paese",
+        "anno",
+        "trimestre"
+      ]
     },
     {
       "slug": "ecb_bsi__mart_bsi_deposits",
       "dataset": "ecb_bsi",
       "table": "mart_bsi_deposits",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "paese",
+        "anno",
+        "trimestre"
+      ]
     },
     {
       "slug": "ecb_bsi__mart_bsi_snapshot",
       "dataset": "ecb_bsi",
       "table": "mart_bsi_snapshot",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "paese"
+      ]
     },
     {
       "slug": "ecb_cbd2__mart_bank_kpi",
       "dataset": "ecb_cbd2",
       "table": "mart_bank_kpi",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "paese",
+        "anno",
+        "trimestre"
+      ]
     },
     {
       "slug": "ecb_cbd2__mart_bank_snapshot",
       "dataset": "ecb_cbd2",
       "table": "mart_bank_snapshot",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "paese"
+      ]
     },
     {
       "slug": "ecb_cbd2__mart_benchmark",
       "dataset": "ecb_cbd2",
       "table": "mart_benchmark",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "area",
+        "anno",
+        "trimestre"
+      ]
     },
     {
       "slug": "ecb_mir__mart_mir_rates",
       "dataset": "ecb_mir",
       "table": "mart_mir_rates",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "paese",
+        "anno",
+        "trimestre"
+      ]
     },
     {
       "slug": "ecb_mir__mart_mir_snapshot",
       "dataset": "ecb_mir",
       "table": "mart_mir_snapshot",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "paese"
+      ]
     },
     {
       "slug": "ecb_mir__mart_mir_volumi",
       "dataset": "ecb_mir",
       "table": "mart_mir_volumi",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "paese",
+        "anno",
+        "trimestre"
+      ]
     },
     {
       "slug": "wb_financial__mart_wd_indicators",
       "dataset": "wb_financial",
       "table": "mart_wd_indicators",
       "layout": "year",
-      "year": 2025
+      "year": 2025,
+      "primary_key": [
+        "paese",
+        "anno"
+      ]
     },
     {
       "slug": "wb_financial__mart_wd_snapshot",
       "dataset": "wb_financial",
       "table": "mart_wd_snapshot",
       "layout": "year",
-      "year": 2025
+      "year": 2025,
+      "primary_key": [
+        "paese"
+      ]
     }
   ],
   "checks": [],

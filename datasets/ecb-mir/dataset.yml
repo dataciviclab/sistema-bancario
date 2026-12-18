@@ -52,14 +52,20 @@ clean:
     header: true
   required_columns:
     - paese
-    - metrica
-    - periodo
-    - valore
     - anno
     - trimestre
+    - periodo
+    - metrica
+    - descrizione
+    - unita
+    - valore
     - serie_id
+    - chiave
+    - frequenza
   validate:
     min_rows: 50000
+    not_null: [paese, metrica, periodo]
+    primary_key: [paese, metrica, periodo]
 
 mart:
   tables:
@@ -73,11 +79,17 @@ mart:
   validate:
     table_rules:
       mart_mir_rates:
+        primary_key: [paese, anno, trimestre]
+        required_columns: [paese, anno, trimestre, tasso_mutuo_pct, tasso_mutuo_variabile_pct, tasso_mutuo_fisso_1_5a_pct, tasso_mutuo_fisso_5_10a_pct, tasso_imprese_pct, tasso_imprese_piccole_pct, tasso_consumo_pct, tasso_depositi_overnight_pct, tasso_depositi_scadenza_pct, tasso_depositi_preavviso_pct, spread_mutuo_deposito_pp, spread_imprese_overnight_pp, mesi_osservati]
         not_null: [paese, anno, trimestre, tasso_mutuo_pct]
         min_rows: 500
       mart_mir_snapshot:
+        primary_key: [paese]
+        required_columns: [paese, anno, trimestre, tasso_mutuo_pct, tasso_mutuo_variabile_pct, tasso_mutuo_fisso_1_5a_pct, tasso_imprese_pct, tasso_imprese_piccole_pct, tasso_consumo_pct, tasso_depositi_overnight_pct, tasso_depositi_scadenza_pct, tasso_depositi_preavviso_pct, spread_mutuo_deposito_pp, spread_imprese_overnight_pp]
         not_null: [paese, tasso_mutuo_pct]
         min_rows: 20
       mart_mir_volumi:
+        primary_key: [paese, anno, trimestre]
+        required_columns: [paese, anno, trimestre, volume_mutui_mld, volume_consumo_mld, volume_prestiti_piccole_mld, volume_prestiti_grandi_mld, volume_prestiti_imprese_mld, quota_piccole_imprese_pct, mesi_mutui]
         not_null: [paese, anno, trimestre]
         min_rows: 500

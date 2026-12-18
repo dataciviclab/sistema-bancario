@@ -52,14 +52,20 @@ clean:
     header: true
   required_columns:
     - paese
-    - metrica
-    - periodo
-    - valore
     - anno
     - trimestre
+    - periodo
+    - metrica
+    - descrizione
+    - unita
+    - valore
     - serie_id
+    - chiave
+    - frequenza
   validate:
     min_rows: 10000
+    not_null: [paese, metrica, periodo]
+    primary_key: [paese, metrica, periodo]
 
 mart:
   tables:
@@ -76,14 +82,22 @@ mart:
   validate:
     table_rules:
       mart_bsi_balance:
+        primary_key: [paese, anno, trimestre]
+        required_columns: [paese, anno, trimestre, attivo_totale_mld, prestiti_mld, prestiti_famiglie_imprese_mld, depositi_mld, depositi_famiglie_imprese_mld, obbligazioni_mld, capitale_mld, rapporto_prestiti_deposits_pct, prestiti_pct_attivo]
         not_null: [paese, anno, trimestre, attivo_totale_mld, prestiti_mld, depositi_mld]
         min_rows: 500
       mart_bsi_deposits:
+        primary_key: [paese, anno, trimestre]
+        required_columns: [paese, anno, trimestre, depositi_totali_mld, depositi_famiglie_imprese_mld, depositi_banche_mld, depositi_governo_centrale_mld, pct_famiglie_imprese, pct_banche]
         not_null: [paese, anno, trimestre, depositi_totali_mld]
         min_rows: 500
       mart_bsi_snapshot:
+        primary_key: [paese]
+        required_columns: [paese, anno, trimestre, attivo_totale_mld, prestiti_mld, depositi_mld, obbligazioni_mld, capitale_mld, rapporto_prestiti_deposits_pct, prestiti_pct_attivo]
         not_null: [paese, attivo_totale_mld]
         min_rows: 20
       mart_bsi_crediti:
+        primary_key: [paese, anno, trimestre]
+        required_columns: [paese, anno, trimestre, mese_riferimento, prestiti_famiglie_mld, prestiti_imprese_mld, prestiti_famiglie_imprese_mld, quota_famiglie_pct]
         not_null: [paese, anno, trimestre]
         min_rows: 200

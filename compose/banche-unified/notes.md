@@ -6,8 +6,9 @@
 
 ## Struttura
 
-- Clean: 1235 righe, 18 colonne (`paese`, `anno`, `trimestre`, `roe_pct`, `roa_pct`, `costo_reddito_pct`, `margine_interesse_pct`, `cet1_pct`, `tier1_pct`, `npl_ratio_pct`, `copertura_npl_pct`, `lcr_pct`, `attivo_totale_mld`, `prestiti_mld`, `deposits_mld`, `tasso_mutuo_pct`, `tasso_imprese_pct`, `tasso_depositi_scadenza_pct`).
-- Mart: `mart_panorama` (1235 righe, 15 colonne).
+- Conteggi e null riferiti allo snapshot pubblicato su GCS (`last_run` 2026-12-02, anno 2026), verificati con `gcs_query`.
+- Clean: 1262 righe, 18 colonne (`paese`, `anno`, `trimestre`, `roe_pct`, `roa_pct`, `costo_reddito_pct`, `margine_interesse_pct`, `cet1_pct`, `tier1_pct`, `npl_ratio_pct`, `copertura_npl_pct`, `lcr_pct`, `attivo_totale_mld`, `prestiti_mld`, `deposits_mld`, `tasso_mutuo_pct`, `tasso_imprese_pct`, `tasso_depositi_scadenza_pct`).
+- Mart: `mart_panorama` (1262 righe, 15 colonne).
 
 ## Grano e chiave
 
@@ -16,8 +17,8 @@
 
 ## Qualità
 
-- Null nel clean: `roa_pct` 1, `costo_reddito_pct` 6, `margine_interesse_pct` 7, `cet1_pct` 1, `npl_ratio_pct` 14, `copertura_npl_pct` 48, `lcr_pct` 344, `attivo_totale_mld` 318, `prestiti_mld` 453, `deposits_mld` 453, `tasso_mutuo_pct` 307, `tasso_imprese_pct` 331, `tasso_depositi_scadenza_pct` 300.
-- Null in `mart_panorama`: `roa_pct` 1, `costo_reddito_pct` 6, `cet1_pct` 1, `npl_ratio_pct` 14, `lcr_pct` 344, `attivo_totale_mld` 318, `prestiti_mld` 453, `deposits_mld` 453, `tasso_mutuo_pct` 307, `tasso_imprese_pct` 331, `tasso_depositi_scadenza_pct` 300.
+- Null nel clean: `roa_pct` 1, `margine_interesse_pct` 1, `cet1_pct` 1, `npl_ratio_pct` 14, `copertura_npl_pct` 52, `lcr_pct` 343, `attivo_totale_mld` 296, `prestiti_mld` 434, `deposits_mld` 434, `tasso_mutuo_pct` 313, `tasso_imprese_pct` 337, `tasso_depositi_scadenza_pct` 306.
+- Null in `mart_panorama`: `roa_pct` 1, `cet1_pct` 1, `npl_ratio_pct` 14, `lcr_pct` 343, `attivo_totale_mld` 296, `prestiti_mld` 434, `deposits_mld` 434, `tasso_mutuo_pct` 313, `tasso_imprese_pct` 337, `tasso_depositi_scadenza_pct` 306.
 
 ## Cautele
 

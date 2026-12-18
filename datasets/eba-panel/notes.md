@@ -12,6 +12,7 @@
 ## Grano e chiave
 
 - Clean: chiave `[banca, lei, periodo, metrica, metodo, classe_esposizione, paese_controparte, valore, occorrenza]` unica nello snapshot; `not_null`: `[banca, lei, periodo, metrica, valore, occorrenza]`.
+  - Componenti nullable della chiave: `metodo`, `classe_esposizione` e `paese_controparte` hanno 129.258 NULL ciascuno nello snapshot; la chiave resta unica (i NULL sono raggruppati tra loro), ma `not_null` copre solo `[banca, lei, periodo, metrica, valore, occorrenza]`. Un consumer che assume una PK tutta non-null deve gestire questi NULL o usare una sentinella.
   - `mart_banche_kpi`: chiave `[banca, nome_banca, periodo]`, `not_null`: `[banca, periodo]`.
   - `mart_banche_snapshot`: chiave `[banca]`, `not_null`: `[banca, paese]`.
   - `mart_esposizioni`: chiave `[banca, periodo, paese_controparte]`, `not_null`: `[banca, paese_controparte, periodo, esposizione_totale_mld]`.

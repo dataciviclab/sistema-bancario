@@ -6,8 +6,9 @@
 
 ## Struttura
 
-- Clean: 31313 righe, 11 colonne (`paese`, `anno`, `trimestre`, `periodo`, `metrica`, `descrizione`, `unita`, `valore`, `serie_id`, `chiave`, `frequenza`).
-- Mart: `mart_bsi_balance` (1408 righe, 12 colonne), `mart_bsi_deposits` (1408 righe, 9 colonne), `mart_bsi_snapshot` (21 righe, 10 colonne), `mart_bsi_crediti` (2329 righe, 8 colonne).
+- Conteggi e null riferiti allo snapshot pubblicato su GCS (`last_run` 2026-12-02, anno 2026), verificati con `gcs_query`.
+- Clean: 31953 righe, 11 colonne (`paese`, `anno`, `trimestre`, `periodo`, `metrica`, `descrizione`, `unita`, `valore`, `serie_id`, `chiave`, `frequenza`).
+- Mart: `mart_bsi_balance` (1459 righe, 12 colonne), `mart_bsi_deposits` (1459 righe, 9 colonne), `mart_bsi_snapshot` (21 righe, 10 colonne), `mart_bsi_crediti` (2387 righe, 8 colonne).
 
 ## Grano e chiave
 

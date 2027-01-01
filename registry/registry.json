@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "sistema-bancario",
   "source_repo": "dataciviclab/sistema-bancario",
-  "updated_at": "2026-12-18",
+  "updated_at": "2027-01-01",
   "gcs": {
     "clean": "year",
     "prefix": "sistema-bancario/"
@@ -126,7 +126,7 @@
         "banche_unified__mart_panorama"
       ],
       "last_run": {
-        "at": "2026-12-18T18:16:32.416659+00:00",
+        "at": "2027-01-01T14:05:26.408050+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -271,7 +271,7 @@
         "eba_panel__mart_banche_anagrafica"
       ],
       "last_run": {
-        "at": "2026-12-18T18:15:28.446461+00:00",
+        "at": "2027-01-01T14:03:32.145287+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -363,7 +363,7 @@
         "ecb_bls__mart_bls_snapshot"
       ],
       "last_run": {
-        "at": "2026-12-18T18:15:40.913840+00:00",
+        "at": "2027-01-01T14:03:52.631216+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -387,7 +387,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 31953
+        "2026": 31997
       },
       "columns": [
         {
@@ -457,7 +457,7 @@
         "ecb_bsi__mart_bsi_crediti"
       ],
       "last_run": {
-        "at": "2026-12-18T18:15:51.748943+00:00",
+        "at": "2027-01-01T14:04:16.667552+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -550,7 +550,7 @@
         "ecb_cbd2__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-12-18T18:16:09.603338+00:00",
+        "at": "2027-01-01T14:04:38.209579+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -644,7 +644,7 @@
         "ecb_mir__mart_mir_volumi"
       ],
       "last_run": {
-        "at": "2026-12-18T18:16:25.219536+00:00",
+        "at": "2027-01-01T14:04:56.857767+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -669,7 +669,7 @@
         "end": 2025
       },
       "partitions": {
-        "2025": 31983
+        "2025": 33254
       },
       "columns": [
         {
@@ -717,7 +717,7 @@
         "wb_financial__mart_wd_snapshot"
       ],
       "last_run": {
-        "at": "2026-12-18T18:16:29.775652+00:00",
+        "at": "2027-01-01T14:05:01.230854+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
